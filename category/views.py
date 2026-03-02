@@ -22,10 +22,17 @@ from .models import Category
 
 def index(request):
 
+    request.session['m']="شهر مبارك"
+    request.session['price']=1000
     categories=Category.objects.all()
     print(categories)
     context={
         'cat':categories
     }
-
-    return render(request,'category/index.html',context)
+    response= render(request,'category/index.html',context)
+    response.set_cookie(
+        key="user",
+        value="Ghaida",
+        max_age=34780, #عمر الكوكيز بالثواني
+            )
+    return response
